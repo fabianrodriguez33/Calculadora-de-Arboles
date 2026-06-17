@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de árbol</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="6" cy="12" r="2" />
+            <circle cx="18" cy="12" r="2" />
+            <circle cx="3" cy="19" r="1.5" />
+            <circle cx="9" cy="19" r="1.5" />
+            <circle cx="15" cy="19" r="1.5" />
+            <circle cx="21" cy="19" r="1.5" />
+            <path d="M12 7v3M8 13l-3 5M16 13l3 5M6 11l6-4 6 4" />
+          </svg>
+        </div>
+        <div>
+          <h1>Árbol de Expresión</h1>
+          <p class="subtitle">Editor interactivo</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="load-example" class="btn btn-ghost" type="button">Ejemplo</button>
+        <button id="new-root" class="btn btn-ghost" type="button">Nuevo</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema">
+          <span class="theme-icon theme-icon-moon">☾</span>
+          <span class="theme-icon theme-icon-sun">☼</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="layout">
+      <section class="canvas-area">
+        <div class="canvas-toolbar">
+          <div class="zoom-controls">
+            <button id="zoom-out" class="btn-icon" title="Alejar">−</button>
+            <button id="zoom-reset" class="btn-icon" title="Restablecer">⊙</button>
+            <button id="zoom-in" class="btn-icon" title="Acercar">+</button>
+          </div>
+          <span class="canvas-hint">Arrastra nodos · Rueda para zoom · Clic para seleccionar</span>
+        </div>
+
+        <div class="tree-stage">
+          <svg id="tree-svg" viewBox="0 0 1200 720" aria-label="Visualización del árbol"></svg>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2 class="panel-title">Configuración</h2>
+          <div class="field">
+            <label for="x-value">Valor de x</label>
+            <input id="x-value" type="number" step="any" value="2" />
+          </div>
+          <button id="evaluate-tree" class="btn btn-primary">Evaluar árbol</button>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Nodo seleccionado</h2>
+          <div id="node-editor" class="node-editor">
+            <p class="empty-state">Haz clic en un nodo para editarlo</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Expresión</h2>
+          <p id="normal-expression" class="expression-display">—</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Resultado</h2>
+          <div class="result-display">
+            <strong id="final-result">—</strong>
+          </div>
+          <div class="traversals">
+            <div class="traversal">
+              <span class="traversal-label">Preorden</span>
+              <p id="preorder-output">—</p>
+            </div>
+            <div class="traversal">
+              <span class="traversal-label">Inorden</span>
+              <p id="inorder-output">—</p>
+            </div>
+            <div class="traversal">
+              <span class="traversal-label">Postorden</span>
+              <p id="postorder-output">—</p>
+            </div>
+          </div>
+        </section>
+
+        <p id="status-message" class="status-message">Listo.</p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
